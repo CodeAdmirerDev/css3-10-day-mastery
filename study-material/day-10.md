@@ -1,26 +1,46 @@
-# Day 10: CSS Architecture (`@layer`, BEM), a11y & SaaS Dashboard Capstone
+# Day 10: Architecting Large CSS — `@layer`, BEM & SaaS Dashboard Capstone
 
-**Level:** Expert · **Estimated Time:** 90 mins
+**Level:** Expert · **Estimated Reading & Practice:** 90 mins  
+**Prerequisites:** [Days 1–9](./day-01.md) completed
 
-## 1. Concept Guide (From Scratch)
-At scale, CSS breaks when team styles collide. Experts organize CSS using:
-1. **Cascade Layers (`@layer`):** Explicitly control priority order regardless of selector specificity!
+---
+
+## 1. Why Large CSS Codebases Turn Messy (and How `@layer` + BEM Fix It)
+
+In small 1-page sites, any CSS organization works. On a 50-person team—or when importing third-party UI libraries—styles collide and developers start adding `!important` everywhere.
+
+### Two Expert Architecture Tools
+1. **Cascade Layers (`@layer`):**  
+   You declare explicit priority buckets at the top of your CSS:
    ```css
    @layer reset, base, components, utilities;
    ```
-   A utility in `@layer utilities` cleanly beats a component in `@layer components` without `!important`!
-2. **BEM Naming (`.block__element--modifier`):** e.g., `.card`, `.card__title`, `.card--featured`—keeps specificity flat (`0,1,0`) and self-documenting.
-3. **Accessibility Polish:** `:focus-visible`, `@media (prefers-color-scheme: dark)`, and `prefers-reduced-motion`.
+   **Later layers ALWAYS beat earlier layers—regardless of selector specificity!** A simple `.mt-4` in `@layer utilities` cleanly overrides a complex selector inside `@layer components` with **zero `!important`**!
+2. **BEM Naming (`.block__element--modifier`):**  
+   Names like `.card`, `.card__title`, `.card--featured` keep specificity flat (`0,1,0`) and tell any developer *exactly* which component a class belongs to.
 
-## 2. Day 10 Capstone: Responsive, Themeable CSS3 SaaS Dashboard
-> **Runnable Lab:** [`labs/day-10/index.html`](../labs/day-10/index.html) ([Lab Guide](../labs/day-10/README.md))
+---
 
-Combines all 10 days: `@layer` architecture, `border-box`, CSS Variables Dark/Light theme, `sticky` topbar, Grid shell + `auto-fit` KPI cards, Flexbox rows, `@container` query card, `:has()` validation, and 60fps `transform` hover transitions!
+## 2. Interactive Check: Predict the Result!
 
-## 3. Quick Self-Check
-1. **How does `@layer` solve specificity conflicts?** *Answer:* Later layers always override earlier layers regardless of selector specificity (unless `!important` is used).
-2. **What does BEM stand for?** *Answer:* Block, Element, Modifier (`.block__element--modifier`).
+**Puzzle 1:** Given `@layer base, components;`, if `@layer base` has `#header .title { color: red; }` and `@layer components` has `.title { color: blue; }`, which color wins?
+<details>
+<summary><strong>Click to reveal answer</strong></summary>
+
+**Blue!** In Cascade Layers, **layer order beats selector specificity**—`@layer components` comes after `@layer base`, so `.title` wins cleanly!
+
+</details>
+
+---
+
+## 3. Day 10 Capstone Project
+
+Put all 10 days together (`@layer`, BEM, `border-box`, `sticky` topbar, `auto-fit` Grid, `clamp()`, CSS Variables Dark/Light theme, `:focus-visible`, and `prefers-reduced-motion`) in:  
+→ **[Lab 10 (Capstone): CSS3 SaaS Dashboard](../labs/day-10/README.md)** ([Open `index.html`](../labs/day-10/index.html))
+
+---
 
 ## 4. Final Interview Q&A
+
 **Q:** *How do `@layer` Cascade Layers help when integrating a third-party CSS library or design system?*  
-> **Model Answer:** "You can import third-party styles into a low-priority `@layer vendor;` and place your `@layer components, utilities;` afterward—guaranteeing your overrides win cleanly without specificity escalation or `!important`."
+> **Model Answer:** "You import third-party styles into a lower-priority `@layer vendor;` and place your own `@layer components, utilities;` afterward. Your team's styles always win predictably without specificity escalation or `!important` overrides."

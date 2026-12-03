@@ -1,30 +1,51 @@
-# Day 3: Colors (`hsl`/`oklch`), Gradients, Borders & Shadows
+# Day 3: Visual Depth — Colors (`hsl`/`oklch`), Gradients & Shadows
 
-**Level:** Beginner · **Estimated Time:** 60–90 mins
+**Level:** Beginner · **Estimated Reading & Practice:** 60–90 mins  
+**Prerequisites:** [Day 2](./day-02.md)
 
-## 1. Concept Guide (From Scratch)
-- **Color Formats:** Hex (`#0284c7`), `rgb(2 132 199 / 0.8)`, **`hsl(199 98% 39%)`** (Hue, Saturation, Lightness—easy to make darker/lighter shades!), and modern **`oklch()`** (perceptually uniform lightness).
-- **Gradients:** `background: linear-gradient(135deg, #0284c7, #6366f1);`
-- **Soft Layered Shadows:** Combine a subtle ambient shadow + tight contact shadow:
+---
+
+## 1. Thinking About Color Like a Designer (`hsl` vs. Hex)
+
+Hex codes like `#0284c7` are hard for humans to read—can you tell what `#0369a1` looks like without a color picker?
+- **`hsl(Hue, Saturation%, Lightness%)`:** Much more intuitive!
+  - `Hue` (`0–360`): Color wheel angle (`199` = blue).
+  - `Saturation` (`0–100%`): Color richness.
+  - `Lightness` (`0–100%`): `50%` = pure color, `30%` = darker hover state, `90%` = soft tint!
+- **`oklch()`:** Modern CSS color space where equal lightness numbers actually *look* equally bright to the human eye across all hues.
+
+### Making Cards Pop Without Harsh Black Borders
+Real-world objects don't cast 1 solid black shadow—they cast a soft **ambient shadow** + a tight **contact shadow**. Layering two subtle translucent shadows (`rgb(15 23 42 / 0.12)`) makes UI cards look crisp and modern:
 ```css
-.card {
-  border-radius: 12px;
-  box-shadow: 0 1px 3px rgb(0 0 0 / 0.08), 0 10px 24px rgb(15 23 42 / 0.12);
+.hero {
+  border-radius: 16px;
+  background: linear-gradient(135deg, hsl(199 98% 39%), hsl(245 75% 58%));
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.08), 0 14px 30px rgb(15 23 42 / 0.18);
 }
 ```
 
-## 2. Common Beginner Mistakes
-1. **Using harsh pure-black shadows (`0 10px 20px #000`):** Use low-opacity `rgb(15 23 42 / 0.12)` for realistic depth.
-2. **Low text contrast:** Keep normal text at **≥ 4.5:1** WCAG AA contrast ratio.
+---
 
-## 3. Hands-On Practice
-> **Runnable Lab:** [`labs/day-03/index.html`](../labs/day-03/index.html) ([Lab Guide](../labs/day-03/README.md))
-1. Build a gradient hero banner and elevated cards using `hsl()`, `linear-gradient()`, `border-radius`, and layered `box-shadow`.
+## 2. Interactive Check: Predict the Result!
 
-## 4. Quick Self-Check
-1. **Why is `hsl()` easier for theming than Hex `#0284c7`?** *Answer:* You can adjust Lightness (`L%`) directly to create hover/disabled states of the same Hue.
-2. **What is the minimum WCAG AA contrast ratio for normal body text?** *Answer:* `4.5:1`.
+**Puzzle 1:** You want a semi-transparent dark card background (`50%` see-through) while keeping the white text inside **100% crisp and opaque**. Should you use `opacity: 0.5` or `background: rgb(0 0 0 / 0.5)`?
+<details>
+<summary><strong>Click to reveal answer</strong></summary>
 
-## 5. Interview Q&A
+Use **`background: rgb(0 0 0 / 0.5)`**! `opacity: 0.5` makes the entire card *and all its child text/buttons* 50% faded.
+
+</details>
+
+---
+
+## 3. Next Step: Hands-On Lab
+
+Experiment with HSL hues and layered shadows in:  
+→ **[Lab 3: Colors, Gradients & Shadows](../labs/day-03/README.md)** ([Open `index.html`](../labs/day-03/index.html))
+
+---
+
+## 4. Interview Q&A
+
 **Q:** *How do `opacity: 0.5` and `background-color: rgb(0 0 0 / 0.5)` differ?*  
-> **Model Answer:** "`opacity: 0.5` makes the entire element AND all its children (text, icons) 50% transparent, whereas `rgb(... / 0.5)` only makes the background translucent while keeping child text 100% opaque."
+> **Model Answer:** "`opacity: 0.5` applies transparency to the entire element and all of its descendants (text, icons, borders), whereas `rgb(0 0 0 / 0.5)` applies alpha transparency only to the background color while keeping child text 100% opaque."

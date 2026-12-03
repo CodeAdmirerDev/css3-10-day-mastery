@@ -1,25 +1,52 @@
-# Day 4: `display`, Positioning (`sticky`/`fixed`) & Stacking Context (`z-index`)
+# Day 4: Positioning & Layering — `display`, `sticky`/`absolute` & `z-index`
 
-**Level:** Intermediate · **Estimated Time:** 60–90 mins
+**Level:** Intermediate · **Estimated Reading & Practice:** 60–90 mins  
+**Prerequisites:** [Day 3](./day-03.md)
 
-## 1. Concept Guide (From Scratch)
-- **`display`:** `block` (full width, stacks vertically), `inline` (flows with text, ignores `width`/`height`/`margin-top`), `inline-block` (flows inline, respects `width`/`height`), `none` (removed from layout).
-- **`position`:**
-  - `static` (default), `relative` (offset from self, **creates anchor for `absolute` children**), `absolute` (positioned relative to nearest non-`static` ancestor), `fixed` (pinned to viewport), `sticky` (scrolls until `top: 0` threshold, then sticks!).
-- **Stacking Context (`z-index`):** `z-index` ONLY works on positioned elements (or flex/grid items). Properties like `transform`, `opacity < 1`, or `position: relative; z-index: 1` create a **new stacking context**—children cannot escape above a parent's stacking context!
+---
 
-## 2. Common Beginner Mistakes
-1. **Setting `z-index: 99999` when a dropdown hides behind a sibling:** Usually the parent has `overflow: hidden` or a lower `z-index` stacking context!
-2. **Using `position: sticky` inside a parent with `overflow: hidden`:** Breaks sticky behavior (`overflow: clip` or visible is required).
+## 1. How Elements Flow (and Break Out of Flow)
 
-## 3. Hands-On Practice
-> **Runnable Lab:** [`labs/day-04/index.html`](../labs/day-04/index.html) ([Lab Guide](../labs/day-04/README.md))
-1. Build a `position: sticky` header, a card with an `absolute` `"NEW"` badge anchored to a `relative` card, and inspect `z-index` layering.
+By default, HTML flows top-to-bottom (`block` elements like `<div>`, `<p>`) and left-to-right (`inline` elements like `<span>`, `<a>`). Note: **`inline` elements ignore `width`, `height`, and top/bottom `margin`** (`inline-block` respects them!).
 
-## 4. Quick Self-Check
-1. **What does `position: absolute` anchor to if no ancestor has `relative`/`absolute`/`fixed`?** *Answer:* The initial containing block (viewport).
-2. **Why does `position: sticky` fail if an ancestor has `overflow: hidden`?** *Answer:* `overflow: hidden` creates a scroll container that traps the sticky element.
+When you need a header to stay pinned or a `"NEW"` badge to float in the corner of a card, you use **`position`**:
+- **`relative`:** Stays in normal flow, and—crucially—**becomes the anchor box** for `position: absolute` children inside it!
+- **`absolute`:** Lifts out of normal flow and positions itself relative to its **nearest non-`static` ancestor** (or the whole viewport if none exists!).
+- **`fixed`:** Pinned to the browser viewport even when scrolling.
+- **`sticky`:** Scrolls normally until it hits `top: 0`, then sticks! *(Requires ancestors NOT to have `overflow: hidden`.)*
 
-## 5. Interview Q&A
-**Q:** *Why might an element with `z-index: 9999` still appear behind an element with `z-index: 2`?*  
-> **Model Answer:** "They belong to different **Stacking Contexts**. If the `9999` element is inside a parent with `z-index: 1` (or `transform`/`opacity < 1`), it can never rise above a sibling context at `z-index: 2`."
+### Why `z-index: 9999` Sometimes Fails (Stacking Contexts!)
+Think of a **Stacking Context** like a sealed folder on your desk: if Folder A has `z-index: 1` and Folder B has `z-index: 2`, **a paper inside Folder A with `z-index: 9999` can NEVER sit above Folder B!** Properties like `position + z-index`, `transform`, and `opacity < 1` create new stacking contexts.
+
+### Syntax Example
+```css
+header { position: sticky; top: 0; z-index: 10; }
+.card  { position: relative; }
+.badge { position: absolute; top: -10px; right: 12px; }
+```
+
+---
+
+## 2. Interactive Check: Predict the Result!
+
+**Puzzle 1:** You put `position: absolute; top: 0; right: 0;` on `.badge` inside `.card`. Why might `.badge` jump to the top-right corner of the entire browser window instead of `.card`?
+<details>
+<summary><strong>Click to reveal answer</strong></summary>
+
+Because you forgot **`position: relative;`** on `.card`! Without a positioned ancestor, `position: absolute` anchors to the viewport.
+
+</details>
+
+---
+
+## 3. Next Step: Hands-On Lab
+
+Test `sticky` headers and `relative`/`absolute` badges in:  
+→ **[Lab 4: Positioning & `z-index`](../labs/day-04/README.md)** ([Open `index.html`](../labs/day-04/index.html))
+
+---
+
+## 4. Interview Q&A
+
+**Q:** *Why might an element with `z-index: 9999` still render behind an element with `z-index: 2`?*  
+> **Model Answer:** "They belong to separate **Stacking Contexts**. If the `9999` element is nested inside a parent that created a stacking context at `z-index: 1` (via `z-index`, `transform`, or `opacity < 1`), it is trapped within that parent's layer and cannot paint above a sibling stacking context at `z-index: 2`."

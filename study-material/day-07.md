@@ -1,29 +1,54 @@
-# Day 7: Responsive Design, Media Queries & `@container` Queries
+# Day 7: Adaptive Components — Media Queries & `@container` Queries
 
-**Level:** Advanced · **Estimated Time:** 60–90 mins
+**Level:** Advanced · **Estimated Reading & Practice:** 60–90 mins  
+**Prerequisites:** [Day 6](./day-06.md)
 
-## 1. Concept Guide (From Scratch)
-- **Mobile-First `@media` Queries:** Write base styles for mobile, then enhance upward with `min-width` (`@media (min-width: 768px)`).
-- **Modern `@container` Queries (Component-Level Responsiveness):** Media queries look at the *entire browser window*. Container queries let a card adapt to **its own parent container's width** (sidebar vs. main grid)!
+---
+
+## 1. Viewport Queries vs. Component Queries
+
+For 15 years, responsive design used **`@media (min-width: 768px)`**—which asks: *"How wide is the ENTIRE browser window?"*
+
+**The Problem:** Suppose you build a `.profile-card` component. On a desktop (`1400px` window), you drop one copy into a **narrow 240px sidebar** and another copy into the **wide 900px main area**. A `@media` query thinks both are on a huge desktop!
+
+**The Modern Solution (`@container` Queries):**  
+Ask *"How wide is my **parent container**?"* instead of the whole window!
+1. Mark the parent wrapper with `container-type: inline-size;`.
+2. Write `@container (min-width: 380px) { ... }`—now the *exact same component* stacks vertically in the sidebar and switches to a horizontal row in the main area!
+
+### Syntax Example
 ```css
-.card-wrap { container-type: inline-size; }
-@container (min-width: 420px) {
-  .card { flex-direction: row; }
+.card-wrapper { container-type: inline-size; }
+
+.profile-card { display: flex; flex-direction: column; gap: 0.75rem; }
+
+@container (min-width: 380px) {
+  .profile-card { flex-direction: row; align-items: center; }
 }
 ```
 
-## 2. Common Beginner Mistakes
-1. **Writing Desktop-First CSS and overriding everything with `max-width`:** Leads to bloated override rules. Start Mobile-First (`min-width`).
-2. **Forgetting `container-type: inline-size` on the parent wrapper:** `@container` rules won't match without it.
+---
 
-## 3. Hands-On Practice
-> **Runnable Lab:** [`labs/day-07/index.html`](../labs/day-07/index.html) ([Lab Guide](../labs/day-07/README.md))
-1. Render the exact same `.card` component inside a narrow sidebar and a wide main area—watch `@container` switch its layout automatically!
+## 2. Interactive Check: Predict the Result!
 
-## 4. Quick Self-Check
-1. **What is the difference between `@media` and `@container` queries?** *Answer:* `@media` queries the viewport; `@container` queries the element's parent container.
-2. **Which `container-type` value is used for width-based container queries?** *Answer:* `inline-size`.
+**Puzzle 1:** You write `@container (min-width: 380px)` for `.profile-card`, but it never triggers even in a 900px main column. What did you forget?
+<details>
+<summary><strong>Click to reveal answer</strong></summary>
 
-## 5. Interview Q&A
-**Q:** *Why are CSS Container Queries a major improvement for reusable design-system components?*  
-> **Model Answer:** "Components placed in a narrow sidebar vs. a wide main column can adapt to their actual available space rather than assuming layout from the global viewport width."
+You forgot **`container-type: inline-size;`** on the parent wrapper! Without it, CSS doesn't know which ancestor is the size container.
+
+</details>
+
+---
+
+## 3. Next Step: Hands-On Lab
+
+See the exact same `.profile-card` adapt to a narrow sidebar vs. wide main column in:  
+→ **[Lab 7: Container Queries](../labs/day-07/README.md)** ([Open `index.html`](../labs/day-07/index.html))
+
+---
+
+## 4. Interview Q&A
+
+**Q:** *Why are CSS Container Queries a major breakthrough for reusable design-system components?*  
+> **Model Answer:** "They decouple component responsiveness from the global viewport. A card or widget can live in a narrow sidebar, a modal, or a full-width grid and automatically adapt to its own container's available width."

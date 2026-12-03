@@ -1,30 +1,57 @@
-# Day 5: Modern Flexbox Layouts (`gap`, Alignment, `flex: 1`)
+# Day 5: 1D Layouts Made Easy — Modern Flexbox
 
-**Level:** Intermediate · **Estimated Time:** 60–90 mins
+**Level:** Intermediate · **Estimated Reading & Practice:** 60–90 mins  
+**Prerequisites:** [Day 4](./day-04.md)
 
-## 1. Concept Guide (From Scratch)
-**Flexbox** is a **1-dimensional** layout system (either a **row** OR a **column**).
-- **Container properties:**
-  - `display: flex;`
-  - `flex-direction: row | column;`
-  - `justify-content:` aligns along the **Main Axis** (`flex-start`, `center`, `space-between`).
-  - `align-items:` aligns along the **Cross Axis** (`stretch`, `center`).
-  - `flex-wrap: wrap;` allows items to wrap onto new lines.
-  - `gap: 1rem;` adds clean spacing *between* items (no more `:last-child { margin-right: 0 }` hacks!).
-- **Item properties:** `flex: 1` (`flex-grow: 1; flex-shrink: 1; flex-basis: 0%`) makes items share available space equally.
+---
 
-## 2. Common Beginner Mistakes
-1. **Using `margin-right` on flex items instead of `gap`:** `gap` handles wrapping cleanly with zero trailing margin.
-2. **Forgetting `min-width: 0` on a flex child with long text/code:** Flex items default to `min-width: auto`, which can cause overflow instead of ellipsis truncation.
+## 1. What Problem Does Flexbox Solve?
 
-## 3. Hands-On Practice
-> **Runnable Lab:** [`labs/day-05/index.html`](../labs/day-05/index.html) ([Lab Guide](../labs/day-05/README.md))
-1. Build a responsive navbar (`justify-content: space-between; align-items: center`) and a wrapping 3-card row using `gap` and `flex: 1 1 240px`.
+Before Flexbox, centering a button vertically or putting a logo on the left and links on the right required brittle `float: left` and `clearfix` hacks.
 
-## 4. Quick Self-Check
-1. **Which property aligns flex items along the Cross Axis?** *Answer:* `align-items`.
-2. **What does `flex: 1` expand to?** *Answer:* `flex-grow: 1; flex-shrink: 1; flex-basis: 0%`.
+**Flexbox (`display: flex`)** is a **1-dimensional** layout system: it arranges items cleanly along **one axis at a time** (either a horizontal **row** or a vertical **column**):
+- **Main Axis (`justify-content`):** Controls spacing along the direction items flow (`flex-start`, `center`, `space-between`).
+- **Cross Axis (`align-items`):** Controls alignment perpendicular to the flow (`center`, `stretch`).
+- **`gap: 1rem;`:** Adds clean spacing *between* items—no trailing margin hacks!
+- **`flex-wrap: wrap;` + `flex: 1 1 220px;`:** Lets cards share space equally and wrap automatically when the screen shrinks.
 
-## 5. Interview Q&A
+### Syntax Example
+```css
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.card { flex: 1 1 220px; }
+```
+
+---
+
+## 2. Interactive Check: Predict the Result!
+
+**Puzzle 1:** A flex container has `flex-direction: column;`. Which property centers items **horizontally** now?
+<details>
+<summary><strong>Click to reveal answer</strong></summary>
+
+**`align-items: center;`**! When `flex-direction` switches to `column`, the **Main Axis** becomes vertical (`justify-content`) and the **Cross Axis** becomes horizontal (`align-items`).
+
+</details>
+
+---
+
+## 3. Next Step: Hands-On Lab
+
+Build a Flexbox navbar and wrapping card row in:  
+→ **[Lab 5: Modern Flexbox Layouts](../labs/day-05/README.md)** ([Open `index.html`](../labs/day-05/index.html))
+
+---
+
+## 4. Interview Q&A
+
 **Q:** *When should you choose Flexbox over CSS Grid?*  
-> **Model Answer:** "Use **Flexbox** for 1-dimensional content-driven layouts (navbars, button groups, centering) where items flow along a single axis. Use **CSS Grid** for 2-dimensional layouts (page shells, card matrices) where rows and columns align simultaneously."
+> **Model Answer:** "Use **Flexbox** for 1-dimensional, content-driven layouts (navbars, button toolbars, centering) where items flow along a single row or column. Use **CSS Grid** for 2-dimensional layouts (page shells, card matrices) where both rows and columns must align."
