@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS3 Day 5 Lab — Modern Flexbox</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; margin: 0; padding: 1.5rem; }
+    .navbar { display: flex; justify-content: space-between; align-items: center; background: #0f172a; color: #fff; padding: 0.8rem 1.2rem; border-radius: 10px; margin-bottom: 1.5rem; }
+    .links { display: flex; gap: 1rem; }
+    .links a { color: #38bdf8; text-decoration: none; }
+    .cards { display: flex; flex-wrap: wrap; gap: 1rem; }
+    .card { flex: 1 1 220px; border: 1px solid #cbd5e1; border-radius: 10px; padding: 1rem; background: #f8fafc; }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <strong>FlexBrand</strong>
+    <div class="links"><a href="#">Home</a><a href="#">Docs</a><a href="#">Pricing</a></div>
+  </nav>
+  <div class="cards">
+    <div class="card"><h3>Card 1</h3><p>Equal width via <code>flex: 1 1 220px</code>.</p></div>
+    <div class="card"><h3>Card 2</h3><p>Clean spacing via <code>gap: 1rem</code>.</p></div>
+    <div class="card"><h3>Card 3</h3><p>Wraps automatically on narrow screens.</p></div>
+  </div>
+</body>
+</html>

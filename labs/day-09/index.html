@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS3 Day 9 Lab — 60fps Transform &amp; Keyframes</title>
+  <style>
+    body { font-family: system-ui, sans-serif; padding: 2rem; display: flex; gap: 2rem; align-items: center; }
+    .card {
+      padding: 1.5rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      background: #fff;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 12px 24px rgb(15 23 42 / 0.14); }
+    .pulse {
+      width: 20px; height: 20px; border-radius: 50%; background: #22c55e;
+      animation: pulseAnim 1.4s infinite ease-in-out;
+    }
+    @keyframes pulseAnim {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.55; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .card, .pulse { animation: none; transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">Hover me (GPU <code>transform</code>)</div>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <div class="pulse"></div>
+    <span>Live <code>@keyframes</code> indicator</span>
+  </div>
+</body>
+</html>

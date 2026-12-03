@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS3 Day 6 Lab — CSS Grid Mastery</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; margin: 0; padding: 1rem; }
+    .shell {
+      display: grid;
+      grid-template-areas: "header header" "side main" "footer footer";
+      grid-template-columns: 200px 1fr;
+      gap: 1rem;
+      max-width: 960px;
+      margin: auto;
+    }
+    header { grid-area: header; background: #0f172a; color: #fff; padding: 1rem; border-radius: 8px; }
+    aside { grid-area: side; background: #f1f5f9; padding: 1rem; border-radius: 8px; }
+    main { grid-area: main; }
+    footer { grid-area: footer; background: #e2e8f0; padding: 0.75rem 1rem; border-radius: 8px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; }
+    .card { border: 1px solid #cbd5e1; border-radius: 8px; padding: 1rem; background: #fff; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>CSS Grid Shell (<code>grid-template-areas</code>)</header>
+    <aside>Sidebar (200px)</aside>
+    <main>
+      <div class="cards">
+        <div class="card">Grid Card 1</div>
+        <div class="card">Grid Card 2</div>
+        <div class="card">Grid Card 3</div>
+        <div class="card">Grid Card 4</div>
+      </div>
+    </main>
+    <footer>Footer spanning 2 columns</footer>
+  </div>
+</body>
+</html>

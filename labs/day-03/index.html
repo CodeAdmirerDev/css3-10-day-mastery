@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS3 Day 3 Lab — Colors, Gradients &amp; Shadows</title>
+  <style>
+    body { font-family: system-ui, sans-serif; padding: 2rem; background: #f1f5f9; }
+    .hero {
+      padding: 2rem;
+      border-radius: 16px;
+      color: #fff;
+      background: linear-gradient(135deg, hsl(199 98% 39%), hsl(245 75% 58%));
+      box-shadow: 0 2px 6px rgb(0 0 0 / 0.08), 0 14px 30px rgb(15 23 42 / 0.18);
+      max-width: 600px;
+    }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <h1>HSL Gradient &amp; Layered Shadow</h1>
+    <p>Soft ambient + contact shadows create realistic elevation without harsh black borders.</p>
+  </div>
+</body>
+</html>

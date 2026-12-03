@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS3 Day 2 Lab — Box Model &amp; clamp()</title>
+  <style>
+    body { font-family: system-ui, sans-serif; padding: 2rem; }
+    h1 { font-size: clamp(1.4rem, 3vw, 2.5rem); }
+    .box { width: 260px; padding: 20px; border: 6px solid #0284c7; margin-bottom: 1rem; background: #e0f2fe; }
+    .content-box { box-sizing: content-box; }
+    .border-box { box-sizing: border-box; background: #dcfce7; border-color: #16a34a; }
+  </style>
+</head>
+<body>
+  <h1>Fluid clamp() Heading — Resize Window!</h1>
+  <div class="box content-box">content-box: 260 + 40 + 12 = <strong>312px wide</strong></div>
+  <div class="box border-box">border-box: stays exactly <strong>260px wide</strong></div>
+</body>
+</html>

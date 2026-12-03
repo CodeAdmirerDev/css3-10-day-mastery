@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS3 Day 1 Lab — Cascade &amp; Specificity</title>
+  <style>
+    body { font-family: system-ui, sans-serif; color: #334155; padding: 2rem; }
+    p { color: #64748b; }                /* (0,0,1) */
+    .highlight { color: #0284c7; }       /* (0,1,0) */
+    #winner { color: #16a34a; }          /* (1,0,0) */
+    .cascade { color: #7c3aed; }
+    .cascade { color: #dc2626; }         /* Equal specificity: last rule wins! */
+  </style>
+</head>
+<body>
+  <h1>Cascade &amp; Specificity Lab</h1>
+  <p>1. Element selector only (gray).</p>
+  <p class="highlight">2. Class selector (.highlight) beats element selector (blue).</p>
+  <p id="winner" class="highlight">3. ID selector (#winner) beats class selector (green).</p>
+  <p class="cascade">4. Source order: second .cascade rule wins (red).</p>
+</body>
+</html>

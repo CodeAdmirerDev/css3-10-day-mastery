@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS3 Day 10 Capstone — SaaS Dashboard</title>
+  <style>
+    @layer reset, base, components, utilities;
+
+    @layer reset {
+      *, *::before, *::after { box-sizing: border-box; }
+      body { margin: 0; }
+    }
+
+    @layer base {
+      :root { --bg: #f1f5f9; --surface: #ffffff; --text: #0f172a; --border: #cbd5e1; --accent: #0284c7; }
+      [data-theme="dark"] { --bg: #0b1120; --surface: #111827; --text: #e2e8f0; --border: #273449; --accent: #38bdf8; }
+      body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    }
+
+    @layer components {
+      .topbar { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; padding: 0.9rem 1.5rem; background: var(--surface); border-bottom: 1px solid var(--border); z-index: 10; }
+      .dashboard { max-width: 1000px; margin: 1.5rem auto; padding: 0 1rem; display: grid; gap: 1.25rem; }
+      .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+      .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; transition: transform 0.2s ease; }
+      .card:hover { transform: translateY(-3px); }
+      .card__title { margin: 0 0 0.25rem; font-size: 0.85rem; opacity: 0.75; }
+      .card__value { margin: 0; font-size: clamp(1.5rem, 2.5vw, 2rem); font-weight: 700; color: var(--accent); }
+      .btn { padding: 0.45rem 0.9rem; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+      .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <strong>CSS3 Capstone Dashboard</strong>
+    <button class="btn" type="button" onclick="const r = document.documentElement; r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark';">
+      Toggle Theme
+    </button>
+  </header>
+
+  <main class="dashboard">
+    <section class="kpi-grid">
+      <article class="card"><h2 class="card__title">Layout System</h2><p class="card__value">Grid + Flex</p></article>
+      <article class="card"><h2 class="card__title">Cascade</h2><p class="card__value">@layer</p></article>
+      <article class="card"><h2 class="card__title">Theming</h2><p class="card__value">CSS Vars</p></article>
+    </section>
+  </main>
+</body>
+</html>

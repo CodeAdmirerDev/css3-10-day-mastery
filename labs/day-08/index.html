@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS3 Day 8 Lab — CSS Variables &amp; :has()</title>
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --border: #cbd5e1; }
+    [data-theme="dark"] { --bg: #0b1120; --card: #1e293b; --text: #e2e8f0; --border: #334155; }
+    body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); padding: 2rem; transition: background 0.2s, color 0.2s; }
+    .panel { background: var(--card); border: 2px solid var(--border); border-radius: 10px; padding: 1.25rem; max-width: 440px; margin-top: 1rem; }
+    .panel:has(input:invalid) { border-color: #ef4444; }
+    .panel:has(input:valid) { border-color: #22c55e; }
+  </style>
+</head>
+<body>
+  <button type="button" onclick="const r = document.documentElement; r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark';">
+    Toggle Dark / Light Theme
+  </button>
+
+  <div class="panel">
+    <h2>Parent <code>:has()</code> Selector</h2>
+    <label for="email">Enter valid email (watch panel border turn red → green):</label><br />
+    <input id="email" type="email" required value="invalid-email" style="margin-top:8px;padding:6px;width:100%;" />
+  </div>
+</body>
+</html>

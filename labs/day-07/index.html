@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS3 Day 7 Lab — Container Queries</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; padding: 1.5rem; display: grid; grid-template-columns: 240px 1fr; gap: 1.5rem; }
+    .container { container-type: inline-size; }
+    .profile-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding: 1rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #f8fafc;
+    }
+    .avatar { width: 56px; height: 56px; border-radius: 50%; background: #0284c7; flex-shrink: 0; }
+    @container (min-width: 380px) {
+      .profile-card { flex-direction: row; align-items: center; background: #e0f2fe; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="container">
+    <h2>Narrow Sidebar</h2>
+    <div class="profile-card">
+      <div class="avatar"></div>
+      <div><strong>Same Component</strong><p style="margin:0">Stacks vertically here (&lt;380px).</p></div>
+    </div>
+  </aside>
+
+  <main class="container">
+    <h2>Wide Main Area</h2>
+    <div class="profile-card">
+      <div class="avatar"></div>
+      <div><strong>Same Component</strong><p style="margin:0">Switches to horizontal row automatically (&ge;380px) via <code>@container</code>!</p></div>
+    </div>
+  </main>
+</body>
+</html>
